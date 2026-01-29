@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinnacle Digital Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors (Vibrant) */
+            --primary: #2563EB;       /* Royal Blue */
+            --primary-dark: #1E40AF;
+            --secondary: #3B82F6;
+            
+            /* Backgrounds */
+            --bg-body: #F3F4F6;
+            --bg-card: #FFFFFF;
+            
+            /* Text */
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            
+            /* Subject Accents */
+            --eng-gradient: linear-gradient(135deg, #FFEDD5 0%, #FFF7ED 100%);
+            --eng-text: #C2410C;
+            
+            --math-gradient: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+            --math-text: #1D4ED8;
+            
+            --reas-gradient: linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 100%);
+            --reas-text: #7C3AED;
+            
+            --gs-gradient: linear-gradient(135deg, #DCFCE7 0%, #F0FDF4 100%);
+            --gs-text: #15803D;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* --- HERO HEADER (The "Premium" Part) --- */
+        .hero-section {
+            background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 100%);
+            padding: 40px 20px 80px 20px; /* Extra padding bottom for overlap */
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle background pattern overlay */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 20% 150%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .badge-pro {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-title h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .hero-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .main-container {
+            max-width: 1000px;
+            margin: -50px auto 40px auto; /* Overlaps with Header */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- SEARCH BAR (Floating) --- */
+        .search-container {
+            background: white;
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            display: none; /* JS will show this inside Topic View */
+            margin-bottom: 30px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .search-input {
+            width: 100%;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            outline: none;
+            color: var(--text-main);
+        }
+
+        /* --- SUBJECT CARDS --- */
+        #subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 180px;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .s-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .arrow-icon {
+            color: #D1D5DB;
+            transition: color 0.2s;
+        }
+        .subject-card:hover .arrow-icon { color: var(--primary); }
+
+        .s-info h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 5px; }
+        .s-info p { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+
+        /* --- TOPIC VIEW --- */
+        #topic-view { display: none; }
+
+        .back-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white; /* Matches header now */
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+        .back-nav:hover { background: rgba(255,255,255,0.3); }
+
+        .topics-wrapper {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .topic-item {
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .topic-item:last-child { border-bottom: none; }
+
+        .topic-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .topic-header:hover { background: #F9FAFB; }
+
+        .t-title { font-weight: 600; font-size: 1rem; color: #374151; }
+        .chevron { transition: transform 0.3s; color: #9CA3AF; }
+        
+        .topic-item.active .chevron { transform: rotate(180deg); color: var(--primary); }
+        .topic-item.active .topic-header { background: #F9FAFB; }
+
+        /* --- VIDEO LIST --- */
+        .video-list {
+            display: none;
+            background: #F9FAFB;
+            padding: 5px 0;
+        }
+        .topic-item.active .video-list { display: block; animation: fadeIn 0.3s; }
+
+        .video-row {
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* border-left: 3px solid transparent; */
+        }
+        .video-row:hover { background: #F3F4F6; }
+
+        .q-tag {
+            background: white;
+            border: 1px solid #E5E7EB;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; }
+
+        /* SOLID BUTTONS (Vibrant) */
+        .play-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+        .play-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+            box-shadow: 0 6px 10px -1px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .hero-title h1 { font-size: 1.8rem; }
+            .subject-card { height: auto; }
+            .video-row { padding: 12px 15px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="navbar">
+            <div class="logo">
+                <span>Pinnacle Hub</span>
+                <span class="badge-pro">PRO</span>
+            </div>
+        </div>
+        
+        <div class="hero-title" id="page-hero">
+            <h1>Let's Start Learning</h1>
+            <p>Select a subject to access video solutions</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <div id="nav-area" style="display: none;">
+            <div class="back-nav" onclick="goHome()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                Back to Subjects
+            </div>
+        </div>
+
+        <div class="search-container" id="search-box">
+            <input type="text" class="search-input" id="search-input" placeholder="🔍 Search chapter name (e.g. Percentage, Noun)..." onkeyup="filterTopics()">
+        </div>
+
+        <div id="subjects-grid">
+            </div>
+
+        <div id="topic-view">
+            <div class="topics-wrapper" id="topics-list">
+                </div>
+        </div>
+
+    </div>
+
+    <script src="data.js"></script>
+
+    <script>
+        const grid = document.getElementById('subjects-grid');
+        const topicView = document.getElementById('topic-view');
+        const topicsList = document.getElementById('topics-list');
+        const pageHero = document.getElementById('page-hero');
+        const searchBox = document.getElementById('search-box');
+        const navArea = document.getElementById('nav-area');
+        const searchInput = document.getElementById('search-input');
+
+        // Color & Icon Configuration (Testbook Style)
+        const config = {
+            "English": { 
+                bg: "var(--eng-gradient)", 
+                text: "var(--eng-text)", 
+                icon: "Aa",
+                desc: "Grammar & Vocab"
+            },
+            "Maths": { 
+                bg: "var(--math-gradient)", 
+                text: "var(--math-text)", 
+                icon: "∑",
+                desc: "Quant & Arithmetic"
+            },
+            "Reasoning": { 
+                bg: "var(--reas-gradient)", 
+                text: "var(--reas-text)", 
+                icon: "⚡",
+                desc: "Logic & Verbal"
+            },
+            "GS": { 
+                bg: "var(--gs-gradient)", 
+                text: "var(--gs-text)", 
+                icon: "🌍",
+                desc: "General Studies"
+            }
+        };
+
+        // Render Subjects
+        if (typeof courseData !== 'undefined') {
+            renderSubjects();
+        } else {
+            grid.innerHTML = "<h3 style='text-align:center; color:white;'>⚠️ data.js not found</h3>";
+        }
+
+        function renderSubjects() {
+            grid.innerHTML = '';
+            
+            Object.keys(courseData).forEach(subject => {
+                const style = config[subject] || { bg: "#f3f4f6", text: "#374151", icon: "📚", desc: "Course" };
+                const count = Object.keys(courseData[subject]).length;
+
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.onclick = () => openSubject(subject);
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="s-icon" style="background: ${style.bg}; color: ${style.text}">
+                            ${style.icon}
+                        </div>
+                        <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="s-info">
+                        <h2>${subject}</h2>
+                        <p>${style.desc} • ${count} Chapters</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openSubject(subject) {
+            // UI Transition
+            grid.style.display = 'none';
+            topicView.style.display = 'block';
+            searchBox.style.display = 'block';
+            navArea.style.display = 'block';
+            
+            // Header Update
+            pageHero.querySelector('h1').innerText = subject;
+            pageHero.querySelector('p').innerText = "Browse all chapters and solutions below";
+
+            // Populate Topics
+            topicsList.innerHTML = '';
+            searchInput.value = '';
+            
+            const topics = courseData[subject];
+            
+            Object.keys(topics).forEach(topic => {
+                const videos = topics[topic];
+                
+                const item = document.createElement('div');
+                item.className = 'topic-item';
+
+                // Topic Header
+                const header = document.createElement('div');
+                header.className = 'topic-header';
+                header.onclick = () => toggleTopic(item);
+                
+                header.innerHTML = `
+                    <span class="t-title">${topic}</span>
+                    <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                `;
+
+                // Video List
+                const vList = document.createElement('div');
+                vList.className = 'video-list';
+
+                videos.forEach(vid => {
+                    const row = document.createElement('div');
+                    row.className = 'video-row';
+                    row.innerHTML = `
+                        <div class="q-tag">
+                            <span class="dot"></span> Q. ${vid.range}
+                        </div>
+                        <a href="${vid.link}" target="_blank" class="play-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>
+                            Watch
+                        </a>
+                    `;
+                    vList.appendChild(row);
+                });
+
+                item.appendChild(header);
+                item.appendChild(vList);
+                topicsList.appendChild(item);
+            });
+        }
+
+        function toggleTopic(element) {
+            // Close others if you want strict accordion (Optional)
+            // const active = document.querySelector('.topic-item.active');
+            // if(active && active !== element) active.classList.remove('active');
+            
+            element.classList.toggle('active');
+        }
+
+        function goHome() {
+            topicView.style.display = 'none';
+            searchBox.style.display = 'none';
+            navArea.style.display = 'none';
+            grid.style.display = 'grid';
+            
+            pageHero.querySelector('h1').innerText = "Let's Start Learning";
+            pageHero.querySelector('p').innerText = "Select a subject to access video solutions";
+        }
+
+        function filterTopics() {
+            const term = searchInput.value.toLowerCase();
+            const items = document.getElementsByClassName('topic-item');
+            
+            Array.from(items).forEach(item => {
+                const title = item.querySelector('.t-title').innerText.toLowerCase();
+                item.style.display = title.includes(term) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
